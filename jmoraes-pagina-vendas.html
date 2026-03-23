@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JMORAES | Marketing Digital para Negócios Locais</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #060810;
+    --surface: #0d1117;
+    --surface2: #131a24;
+    --accent: #4d9fff;
+    --accent2: #2c7fe0;
+    --accent-glow: rgba(77,159,255,0.18);
+    --text: #f0f4ff;
+    --muted: #7a8ba8;
+    --border: rgba(77,159,255,0.1);
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+
+  .logo span { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 10px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  /* ── SOCIAL BAR ── */
+  .social-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .social-link {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 16px;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .social-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(77,159,255,0.08);
+    transform: translateY(-2px);
+  }
+
+  .social-link svg {
+    width: 16px; height: 16px;
+    fill: currentColor;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(77,159,255,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(44,127,224,0.05) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(77,159,255,0.1);
+    border: 1px solid rgba(77,159,255,0.25);
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 9vw, 110px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero h1 .highlight {
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 400;
+    color: var(--muted);
+    margin: 24px 0 40px;
+    max-width: 620px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 600; }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 18px 36px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.25s;
+    box-shadow: 0 0 40px rgba(77,159,255,0.25);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent2);
+    transform: translateY(-2px);
+    box-shadow: 0 0 60px rgba(77,159,255,0.4);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 18px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 72px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+    flex-wrap: wrap;
+  }
+
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PROBLEM SECTION ── */
+  .section {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .section-body {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.75;
+  }
+
+  /* ── PAIN CARDS ── */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    margin-top: 56px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .pain-card {
+    background: var(--surface);
+    padding: 32px;
+    position: relative;
+    transition: background 0.25s;
+  }
+
+  .pain-card:hover { background: var(--surface2); }
+
+  .pain-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .pain-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .pain-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── SOLUTION ── */
+  .solution-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 60px;
+    margin-top: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .solution-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(77,159,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .solution-intro {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .solution-text {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .service-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .service-card:hover { border-color: rgba(0,229,160,0.3); transform: translateY(-4px); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    background: rgba(0,229,160,0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .service-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .service-items {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .service-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .service-item::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .steps-wrap {
+    margin-top: 56px;
+    position: relative;
+  }
+
+  .steps-line {
+    position: absolute;
+    left: 27px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .step {
+    display: flex;
+    gap: 28px;
+    margin-bottom: 40px;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .step-num {
+    width: 54px; height: 54px;
+    min-width: 54px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--accent);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    padding-top: 14px;
+  }
+
+  .step-content p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── FOR WHOM ── */
+  .forwho-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .forwho-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .forwho-icon { font-size: 24px; min-width: 32px; }
+
+  .forwho-card span {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── RESULTS ── */
+  .results-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 100px 40px;
+  }
+
+  .results-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    margin-top: 56px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .result-card {
+    background: var(--bg);
+    padding: 36px 28px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .result-card:last-child { border-right: none; }
+
+  .result-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+    text-shadow: 0 0 40px rgba(77,159,255,0.3);
+  }
+
+  .result-desc {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 56px;
+  }
+
+  .testimonial {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    position: relative;
+  }
+
+  .testimonial::before {
+    content: '"';
+    position: absolute;
+    top: 16px; right: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(0,229,160,0.1);
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #1a5fa8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .author-info strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+  }
+
+  .author-info span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 120px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(77,159,255,0.07) 0%, transparent 70%);
+  }
+
+  .cta-inner {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .cta-section .section-title { margin-bottom: 16px; }
+
+  .cta-section .section-body {
+    max-width: 100%;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .cta-disclaimer {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .cta-disclaimer span { color: var(--accent); }
+
+  /* ── FAQ ── */
+  .faq-list {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .faq-item {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-item:last-child { border-bottom: none; }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 28px;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    text-align: left;
+    transition: background 0.2s;
+    gap: 16px;
+  }
+
+  .faq-question:hover { background: var(--surface2); }
+
+  .faq-icon {
+    width: 28px; height: 28px;
+    min-width: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--accent);
+    transition: transform 0.3s;
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.3s;
+    padding: 0 28px;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+    padding: 0 28px 24px;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  footer p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 200;
+    background: #25D366;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: all 0.25s;
+    animation: floatIn 0.8s 1.5s both;
+  }
+
+  .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 32px rgba(37,211,102,0.6); }
+
+  .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── FOOTER SOCIAL ── */
+  .footer-social {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-social-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    text-decoration: none;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-social-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(77,159,255,0.06);
+  }
+
+  .footer-social-link svg {
+    width: 14px; height: 14px;
+    fill: currentColor;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .hero { padding: 120px 20px 60px; }
+    .section { padding: 70px 20px; }
+    .results-section { padding: 70px 20px; }
+    .cta-section { padding: 80px 20px; }
+    footer { padding: 30px 20px; }
+    .solution-wrap { padding: 36px 24px; }
+    .hero-stats { gap: 28px; }
+    .result-card { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">J<span>.</span>MORAES</div>
+  <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+    <div class="social-bar">
+      <!-- Instagram -->
+      <a href="https://instagram.com/jaomoraesmkt" class="social-link" target="_blank" title="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/joopedro704" class="social-link" target="_blank" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <!-- Behance -->
+      <a href="https://www.behance.net/joopedro704" class="social-link" target="_blank" title="Behance">
+        <svg viewBox="0 0 24 24"><path d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.61.41.28.733.65.96 1.12.225.47.34 1.05.34 1.73 0 .74-.17 1.36-.507 1.86-.338.5-.837.9-1.502 1.22.906.26 1.576.72 2.022 1.37.448.66.665 1.45.665 2.36 0 .75-.13 1.39-.4 1.93-.267.545-.65 1-.11 1.34-.466.35-1.015.6-1.64.77-.625.16-1.298.24-2.02.24H0V4.51h6.938v-.008zm-.34 5.798c.596 0 1.07-.14 1.43-.42.357-.28.535-.73.535-1.34 0-.34-.06-.62-.176-.845-.117-.224-.28-.4-.49-.526-.208-.13-.45-.217-.723-.267-.275-.05-.57-.075-.886-.075H3.24v3.47h3.358zm.16 6.06c.354 0 .682-.033.984-.1.302-.065.566-.178.793-.34.226-.163.403-.388.53-.67.13-.282.194-.643.194-1.08 0-.86-.24-1.474-.717-1.844-.48-.37-1.12-.555-1.916-.555H3.24v4.588h3.518zm7.344-1.59c.36.352.878.527 1.556.527.484 0 .9-.12 1.25-.363.348-.242.562-.506.642-.79h2.333c-.373 1.16-.948 1.99-1.722 2.49-.775.5-1.714.75-2.817.75-.764 0-1.453-.12-2.066-.357-.614-.238-1.135-.58-1.564-1.024-.43-.443-.762-.974-.995-1.593-.234-.62-.35-1.303-.35-2.05 0-.724.12-1.394.357-2.01.238-.615.577-1.145 1.015-1.59.44-.444.963-.792 1.572-1.042.61-.25 1.285-.376 2.026-.376.827 0 1.554.16 2.18.48.624.32 1.14.75 1.55 1.3.41.548.705 1.172.883 1.87.178.7.24 1.437.188 2.212H14.1c0 .74.202 1.35.56 1.702zm2.95-4.7c-.29-.32-.756-.48-1.396-.48-.4 0-.73.065-1.002.2-.27.133-.49.3-.657.5-.168.2-.285.42-.35.657-.067.237-.104.46-.112.672h3.96c-.1-.687-.354-1.23-.644-1.55zm-5.636-4.88h5.25v1.27h-5.25V5.19z"/></svg>
+      </a>
+    </div>
+    <a href="https://wa.me/5521976769538?text=Olá%20João%20Pedro!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20pacote%20completo." class="nav-cta" target="_blank">Falar no WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Marketing Digital · Negócios Locais</div>
+    <h1>
+      Seu negócio merece
+      <span class="highlight">ser encontrado.</span>
+    </h1>
+    <p class="hero-sub">
+      Estratégia completa de marketing digital para <strong>pequenos negócios locais</strong> que querem atrair mais clientes, vender todos os dias e crescer de forma consistente.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5521976769538?text=Olá%20João%20Pedro!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20pacote%20completo." class="btn-primary" target="_blank">
+        💬 Quero atrair mais clientes
+      </a>
+      <a href="#servicos" class="btn-ghost">Ver o que está incluído ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">200%</span>
+        <span class="stat-label">Crescimento no 1º mês</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4x</span>
+        <span class="stat-label">Crescimento médio</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Foco no resultado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section reveal">
+  <p class="section-label">O problema</p>
+  <h2 class="section-title">Por que seu negócio<br>ainda não cresce online?</h2>
+  <p class="section-body">A maioria dos pequenos negócios perde clientes todos os dias por não ter uma presença digital que funciona de verdade. Você reconhece alguma dessas situações?</p>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <span class="pain-icon">🔍</span>
+      <h3>Invisível no digital</h3>
+      <p>Quando o cliente pesquisa no Google ou no Instagram, o seu concorrente aparece — e você não.</p>
+    </div>
+    <div class="pain-card">
+      <span class="pain-icon">📉</span>
+      <h3>Sem constância de clientes</h3>
+      <p>O movimento vem e vai. Você depende de indicações e não tem controle sobre quantos clientes chegam por mês.</p>
+    </div>
+    <div class="pain-card">
+      <span class="pain-icon">💸</span>
+      <h3>Dinheiro desperdiçado</h3>
+      <p>Já tentou anunciar mas não teve resultado? Sem estratégia, qualquer investimento em digital vira custo.</p>
+    </div>
+    <div class="pain-card">
+      <span class="pain-icon">😓</span>
+      <h3>Sem tempo para o digital</h3>
+      <p>Você tem um negócio para tocar. Cuidar de redes sociais, site e anúncios ao mesmo tempo é inviável sozinho.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="servicos" class="section reveal">
+  <p class="section-label">A solução</p>
+  <h2 class="section-title">O pacote completo</h2>
+  <div class="solution-wrap">
+    <p class="solution-intro">Tudo que o seu negócio precisa no digital. Em um único lugar. Com um especialista dedicado.</p>
+    <p class="solution-text">Não é consultoria genérica. É estratégia personalizada, execução profissional e acompanhamento constante para que você veja resultado de verdade.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>Tráfego Pago</h3>
+        <p>Anúncios no Meta Ads e Google Ads criados e gerenciados para trazer clientes reais.</p>
+        <div class="service-items">
+          <span class="service-item">Criação e gestão de campanhas</span>
+          <span class="service-item">Segmentação do público ideal</span>
+          <span class="service-item">Otimização contínua</span>
+          <span class="service-item">Relatório de resultados</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Social Media</h3>
+        <p>Gestão profissional das suas redes sociais com conteúdo que engaja e converte.</p>
+        <div class="service-items">
+          <span class="service-item">Planejamento de conteúdo</span>
+          <span class="service-item">Criação de artes e legendas</span>
+          <span class="service-item">Publicação e agendamento</span>
+          <span class="service-item">Gestão de comentários</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Web Design</h3>
+        <p>Site ou landing page profissional que transmite credibilidade e converte visitantes em clientes.</p>
+        <div class="service-items">
+          <span class="service-item">Design personalizado</span>
+          <span class="service-item">Otimizado para celular</span>
+          <span class="service-item">Rápido e seguro</span>
+          <span class="service-item">Integrado com WhatsApp</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧠</div>
+        <h3>Estratégia e Consultoria</h3>
+        <p>Visão completa do seu negócio no digital com um plano de ação claro e personalizado.</p>
+        <div class="service-items">
+          <span class="service-item">Diagnóstico digital completo</span>
+          <span class="service-item">Planejamento estratégico</span>
+          <span class="service-item">Acompanhamento mensal</span>
+          <span class="service-item">Suporte direto via WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section reveal">
+  <p class="section-label">Como funciona</p>
+  <h2 class="section-title">Do primeiro contato<br>ao resultado</h2>
+  <p class="section-body">Processo simples, transparente e focado no que realmente importa: crescimento para o seu negócio.</p>
+  <div class="steps-wrap">
+    <div class="steps-line"></div>
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h3>Conversa de diagnóstico</h3>
+        <p>A gente bate um papo rápido para entender o seu negócio, seus objetivos e onde estão as maiores oportunidades no digital.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h3>Estratégia personalizada</h3>
+        <p>Com base no diagnóstico, monto um plano de ação completo, pensado especificamente para o seu negócio e o seu público.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h3>Execução profissional</h3>
+        <p>Coloco tudo em prática: anúncios no ar, redes sociais gerenciadas, site publicado e estratégia rodando.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h3>Acompanhamento e resultado</h3>
+        <p>Monitoro os resultados semanalmente, otimizo o que precisa e te mantenho informado sobre tudo que está acontecendo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="section reveal">
+  <p class="section-label">Para quem é</p>
+  <h2 class="section-title">Esse pacote foi feito<br>para você que tem...</h2>
+  <div class="forwho-grid">
+    <div class="forwho-card"><span class="forwho-icon">🍕</span><span>Restaurante, lanchonete ou delivery</span></div>
+    <div class="forwho-card"><span class="forwho-icon">✂️</span><span>Salão de beleza ou barbearia</span></div>
+    <div class="forwho-card"><span class="forwho-icon">🏋️</span><span>Academia ou estúdio fitness</span></div>
+    <div class="forwho-card"><span class="forwho-icon">🏠</span><span>Imobiliária ou serviços para casa</span></div>
+    <div class="forwho-card"><span class="forwho-icon">⚕️</span><span>Clínica, consultório ou farmácia</span></div>
+    <div class="forwho-card"><span class="forwho-icon">🛍️</span><span>Loja física ou comércio local</span></div>
+    <div class="forwho-card"><span class="forwho-icon">🔧</span><span>Prestador de serviço ou autônomo</span></div>
+    <div class="forwho-card"><span class="forwho-icon">📚</span><span>Escola, curso ou espaço educacional</span></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<div class="results-section reveal">
+  <div class="results-inner">
+    <p class="section-label">Resultados</p>
+    <h2 class="section-title">Números que falam<br>por si mesmos</h2>
+    <div class="results-grid">
+      <div class="result-card">
+        <span class="result-num">+300%</span>
+        <p class="result-desc">Aumento médio de alcance</p>
+      </div>
+      <div class="result-card">
+        <span class="result-num">-60%</span>
+        <p class="result-desc">Redução no custo por cliente</p>
+      </div>
+      <div class="result-card">
+        <span class="result-num">30d</span>
+        <p class="result-desc">Para ver os primeiros resultados</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="section reveal">
+  <p class="section-label">Dúvidas frequentes</p>
+  <h2 class="section-title">Perguntas que<br>você pode ter</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question">
+        Preciso ter um orçamento grande para anunciar?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Não. É possível começar com valores acessíveis e ir escalando conforme os resultados aparecem. O mais importante é ter estratégia — não volume de investimento.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Em quanto tempo verei resultados?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Os primeiros sinais surgem nas primeiras semanas. Resultados mais consistentes e sólidos aparecem a partir de 30 a 60 dias, dependendo do nicho e da estratégia aplicada.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Preciso entender de marketing para trabalhar com você?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Zero. Cuido de tudo para você. Você foca no seu negócio e eu cuido do digital. Só te mantenho informado de forma simples e clara sobre o que está acontecendo.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Funciona para o meu tipo de negócio?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Se você tem um negócio local e quer mais clientes, muito provavelmente funciona. Me chama no WhatsApp e conversamos sobre a sua situação específica sem compromisso.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        Como funciona o atendimento e o acompanhamento?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Atendimento direto comigo via WhatsApp. Você não cai em fila de espera nem fala com assistentes. Tenho poucos clientes por escolha — para garantir qualidade e dedicação total.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section reveal">
+  <div class="cta-inner">
+    <p class="section-label" style="text-align:center;">Vamos começar?</p>
+    <h2 class="section-title">Seu próximo cliente<br>está te procurando.</h2>
+    <p class="section-body" style="margin: 16px auto 40px;">A questão é: ele vai te encontrar ou vai encontrar o seu concorrente? Me manda uma mensagem agora e vamos conversar sobre o seu negócio. Sem enrolação, sem compromisso.</p>
+    <a href="https://wa.me/5521976769538?text=Olá%20João%20Pedro!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20pacote%20completo." class="btn-primary" target="_blank" style="display:inline-flex;">
+      💬 Falar com o João Pedro agora
+    </a>
+    <p class="cta-disclaimer">⚡ Resposta em até <span>2 horas</span> · Atendimento personalizado · Sem enrolação</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="flex-direction: column; gap: 24px; text-align:center;">
+  <div class="footer-logo">J<span>.</span>MORAES</div>
+  <div class="footer-social">
+    <a href="https://wa.me/5521976769538" class="footer-social-link" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <a href="https://instagram.com/jaomoraesmkt" class="footer-social-link" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      Instagram
+    </a>
+    <a href="https://www.behance.net/joopedro704" class="footer-social-link" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.61.41.28.733.65.96 1.12.225.47.34 1.05.34 1.73 0 .74-.17 1.36-.507 1.86-.338.5-.837.9-1.502 1.22.906.26 1.576.72 2.022 1.37.448.66.665 1.45.665 2.36 0 .75-.13 1.39-.4 1.93-.267.545-.65 1-.11 1.34-.466.35-1.015.6-1.64.77-.625.16-1.298.24-2.02.24H0V4.51h6.938v-.008zm-.34 5.798c.596 0 1.07-.14 1.43-.42.357-.28.535-.73.535-1.34 0-.34-.06-.62-.176-.845-.117-.224-.28-.4-.49-.526-.208-.13-.45-.217-.723-.267-.275-.05-.57-.075-.886-.075H3.24v3.47h3.358zm.16 6.06c.354 0 .682-.033.984-.1.302-.065.566-.178.793-.34.226-.163.403-.388.53-.67.13-.282.194-.643.194-1.08 0-.86-.24-1.474-.717-1.844-.48-.37-1.12-.555-1.916-.555H3.24v4.588h3.518zm7.344-1.59c.36.352.878.527 1.556.527.484 0 .9-.12 1.25-.363.348-.242.562-.506.642-.79h2.333c-.373 1.16-.948 1.99-1.722 2.49-.775.5-1.714.75-2.817.75-.764 0-1.453-.12-2.066-.357-.614-.238-1.135-.58-1.564-1.024-.43-.443-.762-.974-.995-1.593-.234-.62-.35-1.303-.35-2.05 0-.724.12-1.394.357-2.01.238-.615.577-1.145 1.015-1.59.44-.444.963-.792 1.572-1.042.61-.25 1.285-.376 2.026-.376.827 0 1.554.16 2.18.48.624.32 1.14.75 1.55 1.3.41.548.705 1.172.883 1.87.178.7.24 1.437.188 2.212H14.1c0 .74.202 1.35.56 1.702zm2.95-4.7c-.29-.32-.756-.48-1.396-.48-.4 0-.73.065-1.002.2-.27.133-.49.3-.657.5-.168.2-.285.42-.35.657-.067.237-.104.46-.112.672h3.96c-.1-.687-.354-1.23-.644-1.55zm-5.636-4.88h5.25v1.27h-5.25V5.19z"/></svg>
+      Behance
+    </a>
+    <a href="https://www.linkedin.com/in/joopedro704" class="footer-social-link" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+  </div>
+  <p style="color: var(--muted); font-size:12px;">© 2025 JMORAES · Todos os direitos reservados</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5521976769538?text=Olá%20João%20Pedro!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20pacote%20completo." class="whatsapp-float" target="_blank" title="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // FAQ Toggle
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Scroll Reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
